@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royalty Roofing &amp; Siding — Realtor Referral Program</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy:        #1B3A5C;
+      --navy-deep:   #122840;
+      --navy-mid:    #1e4268;
+      --navy-light:  #2a5280;
+      --gold:        #C9A84C;
+      --gold-light:  #e0c278;
+      --gold-pale:   #f5edd8;
+      --white:       #FFFFFF;
+      --off-white:   #F9F6F1;
+      --warm-gray:   #EDE8E0;
+      --text-dark:   #1a2a3a;
+      --text-mid:    #3d5068;
+      --text-light:  #6b7f93;
+
+      --font-serif:  'Playfair Display', Georgia, serif;
+      --font-body:   'Jost', 'Gill Sans', sans-serif;
+      --font-accent: 'Cormorant Garamond', Georgia, serif;
+
+      --radius:      4px;
+      --shadow-sm:   0 2px 12px rgba(27,58,92,0.08);
+      --shadow-md:   0 6px 30px rgba(27,58,92,0.13);
+      --shadow-lg:   0 16px 60px rgba(27,58,92,0.18);
+
+      --max-w:       1120px;
+      --section-pad: 96px 24px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    /* Scroll-reveal animation classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* =============================================
+       NAVIGATION / HEADER
+    ============================================= */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(27, 58, 92, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+      padding: 0 24px;
+      transition: box-shadow 0.3s ease;
+    }
+    .site-nav.scrolled {
+      box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-logo img {
+      height: 40px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: var(--radius);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .nav-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    .hero {
+      min-height: 100vh;
+      background-color: var(--navy-deep);
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(42,82,128,0.6) 0%, transparent 70%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(255,255,255,0.012) 40px,
+          rgba(255,255,255,0.012) 41px
+        );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative geometric lines */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        linear-gradient(to bottom right, rgba(201,168,76,0.06) 0%, transparent 50%),
+        linear-gradient(to top left, rgba(201,168,76,0.04) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Decorative corner lines */
+    .hero-corner {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      opacity: 0.25;
+    }
+    .hero-corner--tl {
+      top: 90px;
+      left: 40px;
+      border-top: 1px solid var(--gold);
+      border-left: 1px solid var(--gold);
+    }
+    .hero-corner--br {
+      bottom: 40px;
+      right: 40px;
+      border-bottom: 1px solid var(--gold);
+      border-right: 1px solid var(--gold);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.12;
+      margin-bottom: 28px;
+      letter-spacing: -0.01em;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-family: var(--font-accent);
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      max-width: 560px;
+      margin: 0 auto 48px;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 18px 44px;
+      border-radius: var(--radius);
+      transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    }
+    .hero-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.45);
+    }
+
+    .hero-trust {
+      position: relative;
+      z-index: 2;
+      margin-top: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .hero-trust-item strong {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .hero-trust-item span {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      font-weight: 500;
+    }
+    .hero-trust-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* =============================================
+       REFERRAL FORM
+    ============================================= */
+    .form-section {
+      background: var(--off-white);
+      padding: var(--section-pad);
+      position: relative;
+    }
+
+    .form-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy), var(--gold), var(--navy));
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .form-intro {
+      padding-top: 8px;
+    }
+
+    .form-intro h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .form-intro p {
+      font-family: var(--font-accent);
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+
+    .form-highlight {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .form-highlight-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .form-highlight-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--gold);
+    }
+    .form-highlight-text strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .form-highlight-text p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* The form card */
+    .referral-form-card {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 44px 40px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(27,58,92,0.07);
+      position: relative;
+    }
+    .referral-form-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy), var(--gold));
+      border-radius: 6px 6px 0 0;
+    }
+
+    .form-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-card-sub {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 32px;
+      letter-spacing: 0.01em;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .form-field.full { grid-column: 1 / -1; }
+
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .form-field label .optional {
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-light);
+      font-size: 0.75rem;
+      margin-left: 4px;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: var(--off-white);
+      border: 1px solid rgba(27,58,92,0.15);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      width: 100%;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--navy);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(27,58,92,0.08);
+    }
+    .form-field textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-divider {
+      height: 1px;
+      background: var(--warm-gray);
+      margin: 8px 0 24px;
+    }
+    .form-divider-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 16px 24px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 8px;
+    }
+    .form-submit:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(27,58,92,0.25);
+    }
+    .form-submit:active {
+      transform: translateY(0);
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      text-align: center;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* =============================================
+       HOW IT WORKS
+    ============================================= */
+    .how-section {
+      background: var(--navy);
+      padding: var(--section-pad);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle geometric background pattern */
+    .how-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 60px,
+          rgba(255,255,255,0.018) 60px,
+          rgba(255,255,255,0.018) 61px
+        );
+      pointer-events: none;
+    }
+
+    .how-section .section-label {
+      text-align: center;
+    }
+
+    .how-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+      font-weight: 700;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 64px;
+      line-height: 1.2;
+    }
+
+    .steps-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: start;
+      gap: 0;
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step {
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .step-number {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+    }
+    .step-number span {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .step-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.65;
+    }
+
+    .step-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 28px;
+      color: rgba(201,168,76,0.4);
+    }
+    .step-arrow svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* =============================================
+       WHY ROYALTY
+    ============================================= */
+    .why-section {
+      background: var(--white);
+      padding: var(--section-pad);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-text h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .why-text p {
+      font-family: var(--font-accent);
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .why-visual {
+      position: relative;
+    }
+
+    /* Award badge visual */
+    .award-block {
+      background: var(--navy);
+      border-radius: 6px;
+      padding: 44px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .award-block::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at top, rgba(201,168,76,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .award-crown {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 20px;
+      opacity: 0.9;
+    }
+    .award-crown svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--gold);
+    }
+
+    .award-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .award-name {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .award-years {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 32px;
+    }
+
+    .award-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    .award-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.85;
+    }
+
+    .award-services {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .award-service {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    /* =============================================
+       REVIEWS
+    ============================================= */
+    .reviews-section {
+      background: var(--off-white);
+      padding: var(--section-pad);
+      position: relative;
+    }
+    .reviews-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .reviews-section .section-label,
+    .reviews-section h2 {
+      text-align: center;
+    }
+
+    .reviews-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 56px;
+      line-height: 1.2;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(27,58,92,0.06);
+      position: relative;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .review-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .review-quote-mark {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--gold);
+      opacity: 0.25;
+      position: absolute;
+      top: 18px;
+      left: 28px;
+      font-weight: 700;
+    }
+
+    .review-text {
+      font-family: var(--font-accent);
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      padding-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .review-footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--warm-gray);
+    }
+
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .review-avatar span {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .review-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+    .review-source {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      letter-spacing: 0.05em;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .site-footer {
+      background: var(--navy-deep);
+      padding: 48px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .footer-logo {
+      height: 44px;
+      width: auto;
+      margin: 0 auto 24px;
+      filter: brightness(0) invert(1);
+      opacity: 0.85;
+    }
+
+    .footer-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 24px;
+      opacity: 0.4;
+    }
+
+    .footer-info {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 2;
+      letter-spacing: 0.03em;
+    }
+    .footer-info a {
+      color: rgba(255,255,255,0.65);
+      transition: color 0.2s ease;
+    }
+    .footer-info a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-copy {
+      margin-top: 24px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    /* =============================================
+       SUCCESS MESSAGE (form)
+    ============================================= */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .form-success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(27,58,92,0.08);
+      border: 1px solid rgba(27,58,92,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .form-success-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--navy);
+      fill: none;
+    }
+    .form-success h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .form-success p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* =============================================
+       RESPONSIVE — TABLET
+    ============================================= */
+    @media (max-width: 900px) {
+      :root {
+        --section-pad: 72px 24px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .steps-flow {
+        grid-template-columns: 1fr;
+        gap: 0;
+        max-width: 420px;
+      }
+      .step-arrow {
+        padding-top: 0;
+        padding: 12px 0;
+        transform: rotate(90deg);
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =============================================
+       RESPONSIVE — MOBILE
+    ============================================= */
+    @media (max-width: 600px) {
+      :root {
+        --section-pad: 56px 20px;
+      }
+
+      .hero {
+        padding: 100px 20px 64px;
+      }
+
+      .hero-trust {
+        gap: 24px;
+        margin-top: 48px;
+      }
+      .hero-trust-divider {
+        display: none;
+      }
+
+      .hero-corner {
+        display: none;
+      }
+
+      .nav-inner {
+        height: 64px;
+      }
+      .nav-logo img {
+        height: 32px;
+      }
+      .nav-cta {
+        font-size: 0.75rem;
+        padding: 8px 16px;
+      }
+
+      .referral-form-card {
+        padding: 32px 24px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .award-services {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .review-card {
+        padding: 28px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       NAVIGATION
+  ============================================= -->
+  <nav class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <img src="data:image/png;base64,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" alt="Royalty Roofing and Siding" />
+      </div>
+      <a href="#referral-form" class="nav-cta">Submit a Referral</a>
+    </div>
+  </nav>
+
+  <!-- =============================================
+       HERO
+  ============================================= -->
+  <section class="hero" id="hero">
+    <div class="hero-corner hero-corner--tl"></div>
+    <div class="hero-corner hero-corner--br"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">Royalty Roofing &amp; Siding — Realtor Referral Program</p>
+
+      <h1 class="hero-headline reveal reveal-delay-1">
+        Your Clients Deserve the Best.<br />
+        <em>You Deserve $250.</em>
+      </h1>
+
+      <p class="hero-sub reveal reveal-delay-2">
+        Refer a client to Royalty and we handle everything — from first contact to final inspection. You get paid when the job is approved. No follow-up required.
+      </p>
+
+      <a href="#referral-form" class="hero-cta reveal reveal-delay-3">
+        Submit a Referral
+      </a>
+    </div>
+
+    <div class="hero-trust reveal reveal-delay-4">
+      <div class="hero-trust-item">
+        <strong>6</strong>
+        <span>Best of Omaha Awards</span>
+      </div>
+      <div class="hero-trust-divider"></div>
+      <div class="hero-trust-item">
+        <strong>$250</strong>
+        <span>Per Closed Referral</span>
+      </div>
+      <div class="hero-trust-divider"></div>
+      <div class="hero-trust-item">
+        <strong>2020–2025</strong>
+        <span>Consecutive Years</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       REFERRAL FORM
+  ============================================= -->
+  <section class="form-section" id="referral-form">
+    <div class="container">
+      <div class="form-grid">
+
+        <!-- Left: Intro copy -->
+        <div class="form-intro reveal">
+          <p class="section-label">Refer a Client</p>
+          <h2>A referral takes two minutes. The relationship lasts a lifetime.</h2>
+          <p>
+            When you refer a client to Royalty, you are putting them in the hands of Omaha's most trusted exterior contractor. We treat every project — and every referral — with the same care we would give our own home.
+          </p>
+          <p>
+            You will receive a notification the moment the roof is approved, so you are never left wondering. And when the job closes, your $250 is on its way — no invoicing, no chasing.
+          </p>
+
+          <div class="form-highlight">
+            <div class="form-highlight-icon">
+              <!-- Crown SVG icon -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 19h20v2H2v-2zm0-3l4-8 4 4 2-7 2 7 4-4 4 8H2z"/>
+              </svg>
+            </div>
+            <div class="form-highlight-text">
+              <strong>You get paid upon approval</strong>
+              <p>No waiting for final payment. The moment the job is approved, your referral fee is processed. Simple, transparent, and on time.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form card -->
+        <div class="referral-form-card reveal reveal-delay-1" id="form-card">
+          <!-- Form success state (hidden by default) -->
+          <div class="form-success" id="form-success">
+            <div class="form-success-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3>Referral Received</h3>
+            <p>Thank you. We will be in touch with your client shortly and will keep you informed every step of the way.</p>
+          </div>
+
+          <!-- The form itself -->
+          <form id="referral-form-el" novalidate>
+            <!-- FORM SUBMISSION LOGIC TBD — static UI only -->
+
+            <h3 class="form-card-title">Submit a Referral</h3>
+            <p class="form-card-sub">All fields are required unless marked optional.</p>
+
+            <p class="form-divider-label">Your Information</p>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="realtor-name">Your Name</label>
+                <input type="text" id="realtor-name" name="realtor_name" autocomplete="name" required />
+              </div>
+              <div class="form-field">
+                <label for="realtor-phone">Your Phone</label>
+                <input type="tel" id="realtor-phone" name="realtor_phone" autocomplete="tel" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="realtor-email">Your Email <span class="optional">(optional)</span></label>
+              <input type="email" id="realtor-email" name="realtor_email" autocomplete="email" />
+            </div>
+
+            <div class="form-divider"></div>
+            <p class="form-divider-label">Client Information</p>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="client-name">Client Name</label>
+                <input type="text" id="client-name" name="client_name" required />
+              </div>
+              <div class="form-field">
+                <label for="client-phone">Client Phone</label>
+                <input type="tel" id="client-phone" name="client_phone" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="notes">Notes <span class="optional">(optional)</span></label>
+              <textarea id="notes" name="notes" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">Submit Referral</button>
+            <p class="form-note">Your client's information is kept strictly confidential.</p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       HOW IT WORKS
+  ============================================= -->
+  <section class="how-section" id="how-it-works">
+    <div class="container">
+      <p class="section-label reveal">The Process</p>
+      <h2 class="reveal reveal-delay-1">How it works</h2>
+
+      <div class="steps-flow">
+        <div class="step reveal reveal-delay-1">
+          <div class="step-number"><span>1</span></div>
+          <h3 class="step-title">You Refer a Client</h3>
+          <p class="step-desc">Submit the form above with your client's name and phone number. That is all we need to get started.</p>
+        </div>
+
+        <div class="step-arrow reveal reveal-delay-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </div>
+
+        <div class="step reveal reveal-delay-2">
+          <div class="step-number"><span>2</span></div>
+          <h3 class="step-title">We Handle Everything</h3>
+          <p class="step-desc">Our team contacts your client, manages the inspection, insurance coordination, and project — start to finish. You are notified the moment the roof is approved.</p>
+        </div>
+
+        <div class="step-arrow reveal reveal-delay-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </div>
+
+        <div class="step reveal reveal-delay-3">
+          <div class="step-number"><span>3</span></div>
+          <h3 class="step-title">You Get Paid $250</h3>
+          <p class="step-desc">When the job is approved, your referral fee is processed. No invoicing, no follow-up, no hoops.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       WHY ROYALTY
+  ============================================= -->
+  <section class="why-section" id="why-royalty">
+    <div class="container">
+      <div class="why-grid">
+
+        <div class="why-text reveal">
+          <p class="section-label">Why Royalty</p>
+          <h2>Six years of Omaha's best. Earned, not given.</h2>
+          <p>
+            Royalty Roofing and Siding has been named Best of Omaha every year from 2020 through 2025 — six consecutive years. That recognition is not a marketing claim. It is the result of thousands of homeowners who trusted us with their most valuable asset and were treated accordingly.
+          </p>
+          <p>
+            We are a fully licensed and insured exterior contractor serving the greater Omaha area. Our team handles roofing, siding, gutters, and windows — everything a homeowner needs after a storm or before a sale. We work directly with insurance companies so your clients never have to navigate that process alone.
+          </p>
+          <p>
+            When you refer a client to Royalty, you are not sending them to a call center or a franchise. You are connecting them with a local team that has built its reputation one project at a time, and intends to keep it that way.
+          </p>
+        </div>
+
+        <div class="why-visual reveal reveal-delay-1">
+          <div class="award-block">
+            <div class="award-crown">
+              <!-- Crown SVG -->
+              <svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 36 L4 28 L16 8 L26 22 L32 4 L38 22 L48 8 L60 28 L60 36 Z" stroke-width="2" stroke="rgba(201,168,76,0.5)" fill="none"/>
+                <path d="M4 36 L4 28 L16 8 L26 22 L32 4 L38 22 L48 8 L60 28 L60 36 Z" fill="rgba(201,168,76,0.15)"/>
+                <circle cx="32" cy="4" r="3" fill="#C9A84C"/>
+                <circle cx="16" cy="8" r="3" fill="#C9A84C"/>
+                <circle cx="48" cy="8" r="3" fill="#C9A84C"/>
+                <rect x="4" y="34" width="56" height="4" rx="1" fill="#C9A84C" opacity="0.6"/>
+              </svg>
+            </div>
+            <p class="award-title">Best of Omaha</p>
+            <p class="award-name">2020 – 2025</p>
+            <p class="award-years">Six Consecutive Years</p>
+            <div class="award-dots">
+              <div class="award-dot"></div>
+              <div class="award-dot"></div>
+              <div class="award-dot"></div>
+              <div class="award-dot"></div>
+              <div class="award-dot"></div>
+              <div class="award-dot"></div>
+            </div>
+            <div class="award-services">
+              <div class="award-service">Roofing</div>
+              <div class="award-service">Siding</div>
+              <div class="award-service">Gutters</div>
+              <div class="award-service">Windows</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       REVIEWS
+  ============================================= -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <p class="section-label reveal">Client Reviews</p>
+      <h2 class="reveal reveal-delay-1">What homeowners say</h2>
+
+      <div class="reviews-grid">
+
+        <div class="review-card reveal reveal-delay-1">
+          <div class="review-quote-mark">"</div>
+          <p class="review-text">An A1 company from start to finish. Royalty Roofing's team kept us updated from the estimate to the job being completed. Project manager Brandon was top notch and made sure we were comfortable and understood the process.</p>
+          <div class="review-footer">
+            <div class="review-avatar"><span>P</span></div>
+            <div>
+              <p class="review-name">Patrick</p>
+              <p class="review-source">Google Review</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal reveal-delay-2">
+          <div class="review-quote-mark">"</div>
+          <p class="review-text">Brandon and his team fought with insurance to end up getting everything replaced that was damaged. Thank you guys and I will definitely be using you again.</p>
+          <div class="review-footer">
+            <div class="review-avatar"><span>A</span></div>
+            <div>
+              <p class="review-name">Andy Rodriguez</p>
+              <p class="review-source">Google Review</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal reveal-delay-2">
+          <div class="review-quote-mark">"</div>
+          <p class="review-text">I had the best experience from start to finish. If you want it done the right way, use them. Brandon went above and beyond — professional, honest, and truly wanted to help.</p>
+          <div class="review-footer">
+            <div class="review-avatar"><span>C</span></div>
+            <div>
+              <p class="review-name">Cody Hoferer</p>
+              <p class="review-source">Google Review</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal reveal-delay-3">
+          <div class="review-quote-mark">"</div>
+          <p class="review-text">Devon came out to inspect our roof and was extremely professional and thorough. He explained everything clearly and made the whole process stress-free. Highly recommend.</p>
+          <div class="review-footer">
+            <div class="review-avatar"><span>S</span></div>
+            <div>
+              <p class="review-name">Sarah Lawton</p>
+              <p class="review-source">Google Review</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer class="site-footer">
+    <img class="footer-logo" src="data:image/png;base64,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" alt="Royalty Roofing and Siding" />
+    <div class="footer-divider"></div>
+    <div class="footer-info">
+      <p>Royalty Roofing and Siding &nbsp;|&nbsp; Omaha, NE</p>
+      <p>
+        <a href="tel:+14022168850">(402) 216-8850</a>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <a href="https://royaltyroofing.org" target="_blank" rel="noopener">royaltyroofing.org</a>
+      </p>
+    </div>
+    <p class="footer-copy">&copy; 2025 Royalty Roofing and Siding. All rights reserved.</p>
+  </footer>
+
+  <!-- =============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    // ---- Scroll-reveal ----
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Trigger hero elements immediately
+    document.querySelectorAll('.hero .reveal').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+
+    // ---- Nav scroll shadow ----
+    const nav = document.getElementById('site-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // ---- Form submission (UI only — logic TBD) ----
+    const formEl = document.getElementById('referral-form-el');
+    const formSuccess = document.getElementById('form-success');
+
+    formEl.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Basic validation
+      const required = formEl.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(field => {
+        field.style.borderColor = '';
+        if (!field.value.trim()) {
+          field.style.borderColor = '#c0392b';
+          valid = false;
+        }
+      });
+
+      if (!valid) return;
+
+      // Show success state
+      formEl.style.display = 'none';
+      formSuccess.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
